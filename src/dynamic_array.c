@@ -43,7 +43,7 @@
                                                                                                    \
     void __DA_##type##_expand(DynamicArray_##type* da)                                             \
     {                                                                                              \
-        type* array = realloc(da->array, da->capacity * 2);                                        \
+        type* array = realloc(da->array, da->capacity * 2 * sizeof(type));                         \
         da->array = array;                                                                         \
         da->capacity = da->capacity * 2;                                                           \
     }                                                                                              \
